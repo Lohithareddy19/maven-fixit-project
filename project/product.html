@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixIT — Field Service Management | Maven Group Global</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* FixIT Page — Light Theme */
+    #page-fixit {
+      background: var(--fixit-light);
+      color: var(--fixit-dark);
+    }
+
+    #page-fixit .nav {
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    #page-fixit .nav-logo-text {
+      color: var(--fixit-dark);
+    }
+
+    #page-fixit .nav-links a {
+      color: #555;
+    }
+
+    #page-fixit .nav-links a:hover { color: var(--fixit-dark); }
+
+    /* Breadcrumb */
+    #page-fixit .breadcrumb {
+      background: #fff;
+      color: #888;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    #page-fixit .breadcrumb span {
+      color: var(--fixit-primary);
+    }
+
+    #page-fixit .breadcrumb-back {
+      color: #888;
+    }
+
+    #page-fixit .breadcrumb-back:hover {
+      color: var(--fixit-dark);
+    }
+
+    /* ---- FixIT Hero ---- */
+    .fixit-hero {
+      padding: 100px 5% 80px;
+      background: linear-gradient(150deg, #fff 0%, #e8f0ff 50%, #f0faff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fixit-hero::before {
+      content: '';
+      position: absolute;
+      top: -150px; right: -150px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,97,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .fixit-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .fixit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,97,255,0.08);
+      border: 1px solid rgba(0,97,255,0.15);
+      color: var(--fixit-primary);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .fixit-hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: var(--fixit-dark);
+      margin-bottom: 24px;
+    }
+
+    .fixit-hero h1 .highlight {
+      background: linear-gradient(135deg, var(--fixit-primary), var(--fixit-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .fixit-hero p {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 520px;
+      font-weight: 300;
+    }
+
+    .fixit-hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-fixit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--fixit-primary), #0088ff);
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,97,255,0.3);
+    }
+
+    .btn-fixit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,97,255,0.45);
+    }
+
+    .btn-fixit-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--fixit-primary);
+      border: 1.5px solid rgba(0,97,255,0.3);
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-fixit-outline:hover {
+      border-color: var(--fixit-primary);
+      background: rgba(0,97,255,0.05);
+    }
+
+    /* Hero Phone Mockup */
+    .fixit-phone-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .fixit-phone {
+      width: 280px;
+      height: 560px;
+      background: var(--fixit-dark);
+      border-radius: 40px;
+      border: 8px solid #1a2540;
+      padding: 20px 14px;
+      position: relative;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.05);
+      animation: floatPhone 6s ease-in-out infinite;
+    }
+
+    @keyframes floatPhone {
+      0%,100% { transform: translateY(0) rotate(2deg); }
+      50%      { transform: translateY(-16px) rotate(2deg); }
+    }
+
+    .phone-notch {
+      width: 80px; height: 24px;
+      background: #1a2540;
+      border-radius: 0 0 16px 16px;
+      margin: 0 auto 16px;
+    }
+
+    .phone-screen {
+      background: linear-gradient(160deg, #0f1e3d, #1a3060);
+      border-radius: 24px;
+      height: calc(100% - 40px);
+      padding: 20px 16px;
+      overflow: hidden;
+    }
+
+    .phone-app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .phone-app-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .phone-avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0061ff, #00c6ff);
+    }
+
+    .phone-job-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .job-status {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 100px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .job-status.active { background: rgba(0,230,118,0.15); color: #00e676; }
+    .job-status.pending { background: rgba(245,166,35,0.15); color: #f5a623; }
+
+    .job-title { font-size: 11px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .job-meta { font-size: 9px; color: rgba(255,255,255,0.5); }
+
+    .phone-float-card {
+      position: absolute;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    }
+
+    .phone-float-card:nth-child(1) {
+      top: 60px; right: -60px;
+      width: 160px;
+      animation: floatCardA 5s ease-in-out infinite;
+    }
+
+    .phone-float-card:nth-child(2) {
+      bottom: 80px; left: -70px;
+      width: 150px;
+      animation: floatCardB 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCardA {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    @keyframes floatCardB {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
+    }
+
+    .float-card-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    .float-card-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--fixit-dark);
+    }
+
+    .float-card-sub {
+      font-size: 10px;
+      color: #888;
+    }
+
+    /* ---- About Section ---- */
+    .fixit-about {
+      padding: 80px 5%;
+      background: #fff;
+    }
+
+    .fixit-about-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,97,255,0.06);
+      border: 1px solid rgba(0,97,255,0.12);
+      color: var(--fixit-primary);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .fixit-about h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--fixit-dark);
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .fixit-about p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-highlight {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+      background: var(--fixit-light);
+      border-radius: 12px;
+      border: 1px solid rgba(0,97,255,0.08);
+    }
+
+    .highlight-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .highlight-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--fixit-dark);
+      margin-bottom: 4px;
+    }
+
+    .highlight-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ---- Features ---- */
+    .fixit-features {
+      padding: 100px 5%;
+      background: var(--fixit-light);
+    }
+
+    .fixit-features-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .features-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+
+    .features-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--fixit-dark);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .features-header p {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: all var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,97,255,0.1);
+      border-color: rgba(0,97,255,0.15);
+    }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .feature-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--fixit-dark);
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ---- How It Works ---- */
+    .fixit-how {
+      padding: 100px 5%;
+      background: var(--fixit-dark);
+      color: #fff;
+    }
+
+    .fixit-how-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .how-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+
+    .how-header .section-tag {
+      background: rgba(0,212,255,0.1);
+      border-color: rgba(0,212,255,0.2);
+    }
+
+    .how-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .how-header p { color: rgba(255,255,255,0.5); font-size: 16px; line-height: 1.7; }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .how-step {
+      position: relative;
+      text-align: center;
+    }
+
+    .how-step::after {
+      content: '→';
+      position: absolute;
+      top: 32px;
+      right: -16px;
+      color: rgba(255,255,255,0.15);
+      font-size: 24px;
+    }
+
+    .how-step:last-child::after { display: none; }
+
+    .step-num {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--fixit-primary), var(--fixit-secondary));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 auto 20px;
+    }
+
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    /* ---- Admin Panel Preview ---- */
+    .fixit-admin {
+      padding: 100px 5%;
+      background: #fff;
+    }
+
+    .fixit-admin-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .admin-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+
+    .admin-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--fixit-dark);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .admin-header p {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .admin-mockup {
+      background: var(--fixit-dark);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .admin-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+    .admin-url {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      padding: 6px 14px;
+      color: rgba(255,255,255,0.4);
+      font-size: 12px;
+      font-family: monospace;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 420px;
+    }
+
+    .admin-sidebar {
+      background: rgba(255,255,255,0.03);
+      border-right: 1px solid rgba(255,255,255,0.06);
+      padding: 24px 16px;
+    }
+
+    .sidebar-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      margin-bottom: 24px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-logo-icon {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0061ff, #00c6ff);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      cursor: pointer;
+      margin-bottom: 2px;
+      transition: all var(--transition);
+    }
+
+    .sidebar-item.active {
+      background: rgba(0,97,255,0.15);
+      color: #fff;
+    }
+
+    .sidebar-item-icon { font-size: 14px; }
+
+    .admin-content {
+      padding: 28px;
+    }
+
+    .admin-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .admin-stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .admin-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .admin-stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .admin-table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .admin-table-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .admin-table th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.3);
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .admin-table td {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 100px;
+    }
+
+    .status-badge.done { background: rgba(0,230,118,0.1); color: #00e676; }
+    .status-badge.wip  { background: rgba(0,97,255,0.1);  color: #4d90fe; }
+    .status-badge.pend { background: rgba(245,166,35,0.1); color: #f5a623; }
+
+    .admin-cta-row {
+      text-align: center;
+      padding: 48px 5%;
+      background: #fff;
+    }
+
+    .admin-cta-row a.btn-fixit {
+      font-size: 16px;
+      padding: 17px 40px;
+    }
+
+    /* ---- Panels / Modules ---- */
+    .fixit-panels {
+      padding: 100px 5%;
+      background: var(--fixit-light);
+    }
+
+    .fixit-panels-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .panels-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+
+    .panels-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--fixit-dark);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .panels-header p { font-size: 16px; color: #666; line-height: 1.7; }
+
+    .panels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .panel-card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: var(--radius);
+      padding: 36px;
+      transition: all var(--transition);
+    }
+
+    .panel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0,97,255,0.1);
+      border-color: rgba(0,97,255,0.15);
+    }
+
+    .panel-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--fixit-dark);
+      margin-bottom: 12px;
+    }
+
+    .panel-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .panel-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .panel-features li::before {
+      content: '✓';
+      width: 18px; height: 18px;
+      background: rgba(0,97,255,0.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      color: var(--fixit-primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ---- FixIT CTA ---- */
+    .fixit-cta {
+      padding: 100px 5%;
+      background: linear-gradient(135deg, var(--fixit-dark), #0f2a5c);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fixit-cta::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(0,97,255,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .fixit-cta h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      color: #fff;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    .fixit-cta p {
+      color: rgba(255,255,255,0.55);
+      font-size: 18px;
+      margin-bottom: 40px;
+      max-width: 500px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    .fixit-cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Footer override for light inner */
+    #page-fixit .footer {
+      background: #0a1628;
+    }
+
+    @media (max-width: 1024px) {
+      .fixit-hero-inner { grid-template-columns: 1fr; }
+      .fixit-phone-wrap { display: none; }
+      .fixit-about-inner { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .how-steps { grid-template-columns: repeat(2, 1fr); }
+      .panels-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sidebar { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .panels-grid { grid-template-columns: 1fr; }
+      .admin-stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="fixit-nav">
+  <div class="nav-logo" onclick="goToMaven()">
+    <div class="nav-logo-icon">M</div>
+    <div class="nav-logo-text" style="color: #0a1628;">Maven Group <span>Global</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" style="color:#555;">Features</a></li>
+    <li><a href="#" style="color:#555;">Pricing</a></li>
+    <li><a href="#" style="color:#555;">About</a></li>
+    <li><a href="#" onclick="openDemo()" class="nav-cta">View Demo</a></li>
+  </ul>
+</nav>
+
+<!-- FIXIT PAGE -->
+<div id="page-fixit" class="page">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <button class="breadcrumb-back" onclick="goToMaven()">← Back</button>
+    <span style="color:#ccc;">/</span>
+    <span style="color:#888;">Maven Group Global</span>
+    <span style="color:#ccc;">/</span>
+    <span>FixIT</span>
+  </div>
+
+  <!-- Hero -->
+  <section class="fixit-hero">
+    <div class="fixit-hero-inner">
+      <div class="fixit-hero-content">
+        <div class="fixit-badge">🔧 Field Service Management</div>
+        <h1>
+          Run Your Field<br/>
+          Service Like a<br/>
+          <span class="highlight">Pro</span>
+        </h1>
+        <p>
+          FixIT is the complete platform for businesses that send technicians to the field — scheduling, tracking, invoicing, and client management, all in one place.
+        </p>
+        <div class="fixit-hero-actions">
+          <button class="btn-fixit" onclick="openDemo()">View Live Demo ↗</button>
+          <button class="btn-fixit-outline" onclick="goToMaven()">← Back to Maven</button>
+        </div>
+      </div>
+
+      <div class="fixit-phone-wrap">
+        <div class="fixit-phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-app-header">
+              <div class="phone-app-title">FixIT Technician</div>
+              <div class="phone-avatar"></div>
+            </div>
+            <div class="phone-job-card">
+              <div class="job-status active">● Active</div>
+              <div class="job-title">AC Repair — Downtown Office</div>
+              <div class="job-meta">📍 2.3km · ETA 12 min · Job #1042</div>
+            </div>
+            <div class="phone-job-card">
+              <div class="job-status pending">○ Pending</div>
+              <div class="job-title">Plumbing Inspection</div>
+              <div class="job-meta">📍 Al Barsha · 2:30 PM · Job #1043</div>
+            </div>
+            <div class="phone-job-card">
+              <div class="job-status pending">○ Pending</div>
+              <div class="job-title">Electrical Panel Check</div>
+              <div class="job-meta">📍 Marina · 4:00 PM · Job #1044</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-float-card">
+          <div class="float-card-label">Jobs Today</div>
+          <div class="float-card-value">24</div>
+          <div class="float-card-sub">↑ 18% vs yesterday</div>
+        </div>
+        <div class="phone-float-card">
+          <div class="float-card-label">Completion Rate</div>
+          <div class="float-card-value">94%</div>
+          <div class="float-card-sub">Excellent performance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About FixIT -->
+  <section class="fixit-about">
+    <div class="fixit-about-inner">
+      <div>
+        <div class="about-label">About FixIT</div>
+        <h2>What is FixIT and Why Does It Matter?</h2>
+        <p>FixIT is a purpose-built field service management platform developed by Maven Group Global. It is designed for service companies that dispatch technicians, maintenance crews, or installation teams to client locations.</p>
+        <p>From the moment a job is created to the moment the invoice is paid, FixIT handles every step — giving your operations team full visibility and your technicians the tools they need on the go.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="about-highlight">
+          <div class="highlight-icon" style="background: rgba(0,97,255,0.08);">📋</div>
+          <div>
+            <div class="highlight-title">End-to-End Job Lifecycle</div>
+            <div class="highlight-desc">Create, assign, track, and close jobs — all within a single platform that keeps everyone on the same page.</div>
+          </div>
+        </div>
+        <div class="about-highlight">
+          <div class="highlight-icon" style="background: rgba(0,230,118,0.08);">📱</div>
+          <div>
+            <div class="highlight-title">Mobile-First for Technicians</div>
+            <div class="highlight-desc">Technicians get a dedicated mobile app to view jobs, update status, capture photos, and collect signatures on-site.</div>
+          </div>
+        </div>
+        <div class="about-highlight">
+          <div class="highlight-icon" style="background: rgba(245,166,35,0.08);">🖥️</div>
+          <div>
+            <div class="highlight-title">Powerful Admin Dashboard</div>
+            <div class="highlight-desc">Managers get a real-time control centre — analytics, scheduling, client records, and billing, all in one place.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="fixit-features">
+    <div class="fixit-features-inner">
+      <div class="features-header">
+        <div class="about-label">Features</div>
+        <h2>Everything You Need to Manage Field Operations</h2>
+        <p>FixIT packs every tool your service business needs into a clean, fast, intuitive platform.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(0,97,255,0.08);">📅</div>
+          <div class="feature-title">Smart Job Scheduling</div>
+          <div class="feature-desc">Drag-and-drop calendar to assign and reschedule jobs instantly. Never double-book a technician again.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(0,198,255,0.08);">📍</div>
+          <div class="feature-title">Live Technician Tracking</div>
+          <div class="feature-desc">See where every technician is in real time. Optimize routing and keep clients updated with ETAs.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(0,230,118,0.08);">🤝</div>
+          <div class="feature-title">Client Management</div>
+          <div class="feature-desc">Complete client profiles with job history, notes, contacts, and service agreements in one place.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(245,166,35,0.08);">🧾</div>
+          <div class="feature-title">Invoicing & Payments</div>
+          <div class="feature-desc">Auto-generate invoices from completed jobs. Accept payments on-site or send digital invoices instantly.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(255,107,53,0.08);">📦</div>
+          <div class="feature-title">Parts & Inventory</div>
+          <div class="feature-desc">Track spare parts and materials used on each job. Get alerts before you run out of critical stock.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(180,0,255,0.08);">📊</div>
+          <div class="feature-title">Reports & Analytics</div>
+          <div class="feature-desc">Measure technician performance, job completion rates, revenue trends, and customer satisfaction scores.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(0,97,255,0.08);">🔔</div>
+          <div class="feature-title">Automated Notifications</div>
+          <div class="feature-desc">SMS and email alerts for appointment confirmations, technician arrivals, and job completions.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(0,230,118,0.08);">📷</div>
+          <div class="feature-title">Photo & Signature Capture</div>
+          <div class="feature-desc">Technicians capture before/after photos and collect client signatures directly on their mobile device.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(0,198,255,0.08);">🔗</div>
+          <div class="feature-title">API & Integrations</div>
+          <div class="feature-desc">Connect FixIT to your accounting, CRM, or ERP system through our open API and native integrations.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="fixit-how">
+    <div class="fixit-how-inner">
+      <div class="how-header">
+        <div class="section-tag">● How It Works</div>
+        <h2>From Job Request to Invoice in Minutes</h2>
+        <p>FixIT streamlines the entire service delivery workflow for your team and your clients.</p>
+      </div>
+
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-num">1</div>
+          <div class="step-title">Job Created</div>
+          <div class="step-desc">Client submits a request or admin creates a job from the dashboard with all details.</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">2</div>
+          <div class="step-title">Assign & Schedule</div>
+          <div class="step-desc">Admin assigns the job to an available technician and sets the appointment time.</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">3</div>
+          <div class="step-title">Technician Dispatched</div>
+          <div class="step-desc">Technician gets notified on mobile, views job details, navigates to location, and updates status.</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">4</div>
+          <div class="step-title">Job Closed & Invoiced</div>
+          <div class="step-desc">On completion, the system auto-generates an invoice. Client signs off and payment is collected.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Panel Preview -->
+  <section class="fixit-admin">
+    <div class="fixit-admin-inner">
+      <div class="admin-header">
+        <div class="about-label">Admin Dashboard</div>
+        <h2>Full Control From One Screen</h2>
+        <p>The FixIT admin panel gives operations managers a real-time view of everything happening in the field — right now.</p>
+      </div>
+
+      <div class="admin-mockup">
+        <div class="admin-topbar">
+          <div class="admin-dot" style="background:#ff5f57;"></div>
+          <div class="admin-dot" style="background:#ffbd2e;"></div>
+          <div class="admin-dot" style="background:#28ca41;"></div>
+          <div class="admin-url">fixit.mavenerp.in/admin/dashboard</div>
+        </div>
+        <div class="admin-layout">
+          <div class="admin-sidebar">
+            <div class="sidebar-logo">
+              <div class="sidebar-logo-icon">🔧</div>
+              FixIT Admin
+            </div>
+            <div class="sidebar-item active"><span class="sidebar-item-icon">📊</span> Dashboard</div>
+            <div class="sidebar-item"><span class="sidebar-item-icon">📋</span> Jobs</div>
+            <div class="sidebar-item"><span class="sidebar-item-icon">👷</span> Technicians</div>
+            <div class="sidebar-item"><span class="sidebar-item-icon">👥</span> Clients</div>
+            <div class="sidebar-item"><span class="sidebar-item-icon">🧾</span> Invoices</div>
+            <div class="sidebar-item"><span class="sidebar-item-icon">📦</span> Inventory</div>
+            <div class="sidebar-item"><span class="sidebar-item-icon">📊</span> Reports</div>
+            <div class="sidebar-item"><span class="sidebar-item-icon">⚙️</span> Settings</div>
+          </div>
+
+          <div class="admin-content">
+            <div class="admin-stats-row">
+              <div class="admin-stat">
+                <div class="admin-stat-num">48</div>
+                <div class="admin-stat-label">Jobs Today</div>
+              </div>
+              <div class="admin-stat">
+                <div class="admin-stat-num">12</div>
+                <div class="admin-stat-label">Active Techs</div>
+              </div>
+              <div class="admin-stat">
+                <div class="admin-stat-num">AED 14,280</div>
+                <div class="admin-stat-label">Today's Revenue</div>
+              </div>
+              <div class="admin-stat">
+                <div class="admin-stat-num">96%</div>
+                <div class="admin-stat-label">SLA Compliance</div>
+              </div>
+            </div>
+
+            <div class="admin-table-header">
+              <div class="admin-table-title">Recent Jobs</div>
+            </div>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Job #</th>
+                  <th>Client</th>
+                  <th>Technician</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#1042</td>
+                  <td>Oasis Properties</td>
+                  <td>Ahmed K.</td>
+                  <td>AC Repair</td>
+                  <td><span class="status-badge done">● Completed</span></td>
+                </tr>
+                <tr>
+                  <td>#1043</td>
+                  <td>Gulf Towers</td>
+                  <td>Ravi M.</td>
+                  <td>Plumbing</td>
+                  <td><span class="status-badge wip">● In Progress</span></td>
+                </tr>
+                <tr>
+                  <td>#1044</td>
+                  <td>Marina Corp</td>
+                  <td>Unassigned</td>
+                  <td>Electrical</td>
+                  <td><span class="status-badge pend">○ Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- View Demo CTA -->
+  <div class="admin-cta-row">
+    <a href="#" class="btn-fixit" onclick="openDemo()">Access Live Admin Demo ↗</a>
+  </div>
+
+  <!-- Panels / Modules -->
+  <section class="fixit-panels">
+    <div class="fixit-panels-inner">
+      <div class="panels-header">
+        <div class="about-label">Modules</div>
+        <h2>Six Powerful Panels, One Platform</h2>
+        <p>FixIT is organised into specialised modules that your team can adopt at their own pace.</p>
+      </div>
+
+      <div class="panels-grid">
+        <div class="panel-card">
+          <div class="panel-icon" style="background: rgba(0,97,255,0.08);">🖥️</div>
+          <div class="panel-title">Admin Panel</div>
+          <div class="panel-desc">The command centre for operations managers — complete visibility and control over every job, technician, and client.</div>
+          <ul class="panel-features">
+            <li>Real-time job overview</li>
+            <li>Technician management</li>
+            <li>Revenue analytics</li>
+            <li>System configuration</li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-icon" style="background: rgba(0,198,255,0.08);">📱</div>
+          <div class="panel-title">Technician App</div>
+          <div class="panel-desc">A dedicated mobile experience for your field team — all the tools they need, offline-capable and lightning fast.</div>
+          <ul class="panel-features">
+            <li>Job queue and schedule</li>
+            <li>Turn-by-turn navigation</li>
+            <li>Status updates & notes</li>
+            <li>Offline mode</li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-icon" style="background: rgba(0,230,118,0.08);">👤</div>
+          <div class="panel-title">Client Portal</div>
+          <div class="panel-desc">Give your clients a self-service experience — they can submit requests, track jobs, view history, and pay invoices.</div>
+          <ul class="panel-features">
+            <li>Service request submission</li>
+            <li>Live job tracking</li>
+            <li>Invoice & payment history</li>
+            <li>Feedback & ratings</li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-icon" style="background: rgba(245,166,35,0.08);">📅</div>
+          <div class="panel-title">Scheduling Engine</div>
+          <div class="panel-desc">Intelligent scheduling that matches the right technician to the right job based on location, skills, and availability.</div>
+          <ul class="panel-features">
+            <li>Drag-and-drop calendar</li>
+            <li>Skill-based assignment</li>
+            <li>Conflict detection</li>
+            <li>Recurring jobs</li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-icon" style="background: rgba(255,107,53,0.08);">💳</div>
+          <div class="panel-title">Billing & Finance</div>
+          <div class="panel-desc">Automate invoicing, track outstanding payments, and get a clear picture of your business's financial health.</div>
+          <ul class="panel-features">
+            <li>Auto-invoice generation</li>
+            <li>Multiple payment methods</li>
+            <li>Tax management</li>
+            <li>Financial reporting</li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-icon" style="background: rgba(180,0,255,0.08);">📊</div>
+          <div class="panel-title">Analytics & Reports</div>
+          <div class="panel-desc">Data-driven insights to help you make better decisions — from technician performance to customer satisfaction.</div>
+          <ul class="panel-features">
+            <li>Performance dashboards</li>
+            <li>Custom report builder</li>
+            <li>Export to Excel / PDF</li>
+            <li>Trend forecasting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="fixit-cta">
+    <div class="section-tag">● Ready to Get Started?</div>
+    <h2>Transform Your Field<br/>Service Operations Today</h2>
+    <p>Join hundreds of service companies already running on FixIT. Try the live demo or talk to our team.</p>
+    <div class="fixit-cta-actions">
+      <button class="btn-fixit" onclick="openDemo()">Access Live Demo ↗</button>
+      <button class="btn-fixit-outline" style="color:#fff; border-color:rgba(255,255,255,0.2);" onclick="goToMaven()">← Back to Maven</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-icon">M</div>
+          <div class="nav-logo-text">Maven Group <span>Global</span></div>
+        </div>
+        <p>FixIT is a Maven Group Global product. Built for service businesses that demand reliability, speed, and full operational control.</p>
+      </div>
+      <div class="footer-col">
+        <h4>FixIT</h4>
+        <ul>
+          <li><a href="#">Features</a></li>
+          <li><a href="#" onclick="openDemo()">Live Demo</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Integrations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Maven Products</h4>
+        <ul>
+          <li><a href="#" onclick="goToMaven()">All Products</a></li>
+          <li><a href="#">Maven ERP</a></li>
+          <li><a href="#">Maven CRM</a></li>
+          <li><a href="#">Maven HRM</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#" onclick="openDemo()">Admin Login</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Maven Group Global. FixIT — Field Service Management.</p>
+      <p>Privacy Policy · Terms of Service</p>
+    </div>
+  </footer>
+
+</div><!-- end page-fixit -->
+
+<script src="main.js"></script>
+</body>
+</html>
